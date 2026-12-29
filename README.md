@@ -1,4 +1,4 @@
-# Prini Beauty Studio v1.4 — 29 December 2026
+# Prini Beauty Studio v1.5 — 29 December 2026
 
 Private makeup-only, two-screen web app. Choose any of 16 looks, then use a synthetic sample, upload a single-person portrait, or start the front camera. The mirror shows the same face with local makeup effects and an interactive before/after slider. Stronger bridal/reception looks start Full; Soft, Balanced, Full and individual feature strengths are adjustable.
 
@@ -10,6 +10,10 @@ Private makeup-only, two-screen web app. Choose any of 16 looks, then use a synt
 
 ## GitHub Pages
 
-Publish the directory contents at repository root (branch main, root folder). All paths are relative; repository subpaths supported. Versioned modules and catalogue assets, and atomic `prini-beauty-v1.4` cache replace previous application versions. Refresh online to load the new version. No user files should ever be committed.
+Publish the directory contents at repository root (branch main, root folder). All paths are relative; repository subpaths supported. Versioned modules and catalogue assets, and atomic `prini-beauty-v1.5` cache replace previous application versions. Refresh online to load the new version. No user files should ever be committed.
 
 Code and original application design: MIT; vendored models/runtime retain original notices. See THIRD_PARTY_NOTICES.txt.
+
+## v1.5 rendering
+
+The bounded facial region uses separable box-filter low-frequency luminance/chroma estimation and local high-frequency preservation. It corrects uneven colour and skin tone in the low-frequency layer, lifts actual under-eye shadows without a flat patch, and preserves original facial illumination and fine detail. Cheek colour uses an elongated feathered sweep, and eyes use outer crease shadow, gradual colour/soft-light blend, inner shimmer, curved liner and lashes. Live mode caps the local analysis region at 240 px for responsiveness, while still-photo/sample/capture uses up to 570 px and retains source resolution. All processing is local; GitHub Pages provides static hosting, not a server inference service. No generative makeup-transfer model or cloud server is used.

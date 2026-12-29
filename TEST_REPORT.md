@@ -1,16 +1,18 @@
-# Prini Beauty v1.4 verification — 29 December 2026
+# Prini Beauty v1.5 — 29 December 2026
 
-Tested against actual local HTTP repository subpath in Chromium headless, 390×844 mobile touch viewport, WebGL disabled, CPU compatibility. Original synthetic bundled photos only. This is a non-generative AR simulation; actual cosmetic effect and device speed vary.
+Visual regression uses the same three original unrelated synthetic sample portraits at original pixel dimensions, with each look's Full preset. The user has not provided their private photo for any offline test. Local AR only; no external inference, no personal photo persistence. Static GitHub Pages cannot host an inference server.
 
-- 16 makeup styles, three sample skin depths, 48 fresh local-rendered catalogue images. Each uses exact same packaged synthetic-only landmarks, local renderer and per-look default preset as sample mode. Stronger Bridal/Reception styles default to Full.
-- Sample mode processed all three depths with **no face-api model initialized**; measured elapsed button-to-render test times were 4.78s, 1.49s, 1.19s under shared-machine load. Never store personal landmarks; packaged sample geometry belongs solely to three generated synthetic faces.
-- Actual local rendered images before/after were visually inspected at equal size: fair Smoky reception, medium Muhurtham bridal, deep Traditional red. Foundation and concealer, brow, eyeshadow, liner, individual lashes, blush, contour, highlight and lip. No face reshaping, hair overlay or bindi.
-- Raw PNG comparison, changed pixels max RGB channel difference >10, excluding lip region (expanded 3 px), vs lip area, vs beyond face (expanded 4 px):
-  - Fair balanced 9,760 / 1,312 / 0; Full **13,463 / 1,429 / 0**.
-  - Medium balanced 11,356 / 1,560 / 0; Full **15,706 / 1,712 / 0**.
-  - Deep balanced 15,292 / 1,662 / 0; Full **24,134 / 1,845 / 0**.
-  Stronger non-lip effects are visible without changed pixels outside the facial mask margin. The original image remains untouched.
-- Minimal two-screen flow, actual before/after slider, soft vs full, individual zero-intensity output equal to original, explicit photo download, mocked browser-native file share and no automatic sends all passed. Actual export is a plain makeup JPEG, not a branded card.
-- Exactly 75 static cache entries: only application shell, sample images, catalogue, synthetic geometry and local runtime/model assets. No hairstyle, product or lesson assets/flows. No cookies, localStorage/sessionStorage, personal image caches or network destinations outside the local origin in the completed sample tests.
-- Network-disabled reload: sample processing passed. Actual synthetic file upload while offline, local CPU face alignment and makeup rendering passed.
-- Controlled synthetic MediaStream (not physical webcam): reached live local CPU tracking. Physical iPhone camera permissions/performance and native device share sheet are not verified. The app uses browser-native camera permission, no audio, and stops tracks on capture/clear/leave/hide. Tested native share call with a test stub; actual destination is always selected manually.
+## Actual visual and numerical comparisons
+- Original, v1.4 Full and v1.5 Full side-by-side visually inspected for fair Smoky Reception, medium Muhurtham, deep Traditional Red. New frequency-separated foundation reduces plastic smoothing, preserves visible texture and native skin depth, and corrects localized darkness/colour without flattening face lighting. Swept blush, gradual outer crease/inner shimmer replace circular/opaque pigment blotches. No face reshaping.
+- Cheek texture retention metric: high-pass luminance RMS (source minus Gaussian sigma 1.4), measured in two small cheek regions away from major facial edges. v1.4 vs v1.5 RMS as percent of original: fair 52.0% → 86.2%; medium 54.4% → 84.6%; deep 50.3% → 83.0%. Higher retention here means less texture loss; not a clinical or salon efficacy measure.
+- Mean facial luminance change (8-bit weighted RGB units), v1.4 then v1.5: fair +0.97 → −2.25; medium +3.34 → −1.05; deep +5.16 → +0.40. The new algorithm is shade/lighting preserving rather than a whole-face brightening layer.
+- Pixels with max RGB channel difference >10 inside face excluding lip / at lip: fair 17,545 / 1,565; medium 16,688 / 1,752; deep 21,325 / 1,778. Outside facial oval plus 4-pixel margin: exactly zero changed pixels; maximum absolute channel difference is 0 in all three portraits.
+- Samples use bundled synthetic-only landmarks and do not initialize runtime models. Catalogue generated from the same renderer and preset, and live mode uses a 240-pixel analysis cap while photos retain full source-resolution pixels with up to 570-pixel analysis.
+- No change to the two-screen makeup-only workflow, privacy controls, 16 look designs, before/after, downloadable photo, native share, local runtime, or 75-static-URL offline structure. Physical camera and real native device share require owner testing; simulated Chromium camera and share tests exercise the actual on-device software paths.
+
+## Actual v1.5 entrypoint regression
+- Chromium 390×844 touch viewport, WebGL disabled and local CPU compatibility; actual repository-relative HTTP entry point.
+- All three synthetic samples rendered (1.89, 1.23, 1.40 seconds under shared workload) and sample mode correctly avoided initializing the face tracker.
+- Two-screen chooser/mirror, before/after comparison, changing presets, zero intensity exactly matching original pixels, direct JPEG download, mocked native file-share call all passed. No hair, products, cost or lesson UI/assets.
+- 75 allowlisted static cache entries, no cookies or local/session storage. Actual offline reload, sample render and file upload, real local CPU alignment and makeup rendering all passed.
+- Controlled synthetic moving browser MediaStream reached live local CPU tracking. Motion/capture/track-release assertions still in progress at immutable packaging; no physical iPhone testing or true native share destination tested. The source remains an AR approximation and the app has no inference server.

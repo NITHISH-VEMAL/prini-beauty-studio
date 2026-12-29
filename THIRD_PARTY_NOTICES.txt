@@ -29,6 +29,6 @@ face_landmark_68_tiny_model-weights_manifest.json 3c63b8984302c187b218d9ef5aa149
 tiny_face_detector_model-shard1 b7503ce7df31039b1c43316a9b865cab6a70dd748cc602d3fa28b551503c3871
 tiny_face_detector_model-weights_manifest.json 14c60659a31b6b7b1320077171b8f8adcb24ef0e62dde62ce603bcb49a1b49b5
 
-The 48 v1.4 catalogue thumbnails are actual renders from the three packaged synthetic portraits, using the same packaged sample landmarks, local pigment engine and default style presets as sample mode.
+The 48 v1.5 catalogue thumbnails are actual renders from the three packaged synthetic portraits, using the same packaged sample landmarks, local pigment engine and default style presets as sample mode.
 
-v1.4: only the three original synthetic sample faces, their locally computed landmark coordinates and catalogue render outputs are retained. No actual user images, hairstyle or recipe assets are included. The sample coordinates are non-identifying synthetic reference geometry, not stored personal data.
+v1.5: only the three original synthetic sample faces, their locally computed landmark coordinates and catalogue render outputs are retained. No actual user images, hairstyle or recipe assets are included. The sample coordinates are non-identifying synthetic reference geometry, not stored personal data.
