@@ -52,3 +52,22 @@ Static source, no runtime CDN/API, no photo storage or upload. Versioned assets 
 - Browser camera compatibility test selected Live camera and reached `Live tracking on this device · CPU compatibility` using a synthetic moving stream. Native hardware camera/iOS testing was not performed. The v1.2 motion, route continuity and snapshot cleanup test did not complete during the original concurrent headless run; no additional passes are claimed for these until verified.
 - Static service-worker allowlist contains 114 local requests (including 48 render thumbnails, 3 samples and both local models), no URLs for user photos or external resources. Existing v1.1 runtime successfully completed full browser offline image inference and moving-video tests (above); v1.2 cache/reload and cross-view tests are being rerun separately.
 - Important limitations: this is non-generative colour AR, with 68-point CPU compatibility or richer MediaPipe geometry. Neither exact salon appearance nor photoreal hair replacement is claimed. Actual performance and camera permission vary by browser/device.
+
+---
+
+## v1.3.0 visual upgrade — 29 December 2026
+
+Original generated, unrelated synthetic faces and hair-only photo textures only. No personal photos or logs are included.
+
+- All seven source JavaScript modules pass Node syntax checking. The final 48 catalogue images (3 sample depths × 16 looks) are freshly rendered with the exact v1.3 CPU landmark adapter, local renderer and balanced preset.
+- Visually reviewed actual same-face, equal-size renders, not aspiration photos: fair smoky, medium Muhurtham, deep traditional bold red, each at no makeup, Balanced and Full. Shade-matched foundation, under-eye coverage, shadow, upper lid/liner/lashes, feathered brows, blush/contour, highlights and lip colours are now distinct. Deep blush is warmed and broadly diffused. No default bindi.
+- Per-pixel comparison of actual renderer output with zero makeup. For max channel change >10 on the original 427–428 px sample, count **non-lip within face / lip / beyond face margin**:
+  - Fair: Balanced 6,518 / 1,326 / 0; Full 9,185 / 1,449 / 0.
+  - Medium: Balanced 6,941 / 1,507 / 0; Full 10,219 / 1,603 / 0.
+  - Deep: Balanced 7,749 / 1,546 / 0; Full 11,260 / 1,638 / 0.
+  - Face margin is the landmark oval expanded 4 px (9 px max filter); lip region expanded 3 px (7 px max filter). These are test image metrics, not medical or product-efficacy claims.
+- Actual same synthetic medium face tested with all eight hair overlays at identical balanced makeup. Photographic textures retain visible strand/highlight details; roots feathered and hair brightness sampled from source where possible; face and approximate ear exclusion. For changed pixels >10, each style has **0 pixels inside the face eroded 3 px** and 5,242–39,371 changed pixels outside the face. Hair is still a composited reference preserving actual original hair and approximate positioning, not complete hair replacement.
+- Ten local transparent hair-only PNG files generated at build time, not fetched from external sources. Runtime uses only local assets and local inference; no external AI, no personal images stored.
+- Atomic `prini-beauty-v1.3` cache uses 124 allowlisted static URLs (new ten hair textures; recipe diagrams kept). Application entries, presets and products have 1.3.0 query-versioned URLs. User-uploaded pictures/camera frames are excluded from caching.
+- Actual standalone Chromium mobile viewport (390×844, WebGL disabled, local CPU compatibility) processed synthetic sample and separate synthetic photo file upload. The seven-step workflow successfully rendered the selected textured braid on the same face, changed pixels between soft/full/custom modes, adjusted per-feature strength, switched low/high costs, retained individual product text, exported a local JPEG card and opened the final cost page. All 15 individual makeup lesson screens and the hair lesson passed. Explicit downloaded card visually inspected. Static cache count 124; no browser cookies, localStorage or sessionStorage present. The new visual catalogue URLs also include 1.3.0 query version to avoid stale prior thumbnails.
+- v1.3 physical iPhone camera, device-specific rendering speed, and full WebGL regression are not verified. The prior versions' controlled synthetic moving camera tests are documented above; the v1.3 camera and network-disabled regression were still in progress when packaging. No claim of exact salon results or real generative hairstyle replacement is made.

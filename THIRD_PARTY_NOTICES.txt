@@ -30,3 +30,5 @@ tiny_face_detector_model-shard1 b7503ce7df31039b1c43316a9b865cab6a70dd748cc602d3
 tiny_face_detector_model-weights_manifest.json 14c60659a31b6b7b1320077171b8f8adcb24ef0e62dde62ce603bcb49a1b49b5
 
 The 48 v1.2 catalogue thumbnails were rendered from the three packaged synthetic portraits, using precisely the same CPU compatibility landmark model and balanced pigment renderer that run on-device.
+
+v1.3: the ten hair-photo PNG cutouts are original synthetic photorealistic image-generation assets made for this project (a single original transparent sprite sheet generated using OpenAI image generation at build time, 29 December 2026). Hair only, no actual client or user photos. Alpha edges, root masks, colour and crop were locally prepared for web compositing. No external image-generation service is used during application runtime. The app does not erase or reconstruct the user's existing hair.
