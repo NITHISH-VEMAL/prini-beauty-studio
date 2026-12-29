@@ -1,0 +1,16 @@
+Prini Beauty Studio — original project code is MIT licensed; see LICENSE.
+
+MediaPipe Tasks Vision, version 0.10.32, Google / MediaPipe Authors.
+Source package: https://www.npmjs.com/package/@mediapipe/tasks-vision/v/0.10.32
+Source repository: https://github.com/google-ai-edge/mediapipe
+License: Apache License, Version 2.0. See vendor/LICENSE-APACHE.
+Unmodified SDK module and WASM assets are vendored locally.
+
+MediaPipe Face Landmarker official float16 v1 task bundle from:
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+Model documentation: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker
+The underlying detector, landmark and blendshape models are Apache 2.0 per MediaPipe maintainer:
+https://github.com/google-ai-edge/mediapipe-samples/issues/407
+The project does not assert copyright or MIT licensing over this model bundle or its embedded weights. Model and SDK are used locally, unmodified. Apache attribution is included.
+
+All demo/inspiration portraits are original generated AI educational illustrations, not user photos, actual clients or product efficacy evidence. The application does not upload, store or share user images. No third-party logos or stock photographs are included.
