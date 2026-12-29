@@ -1,14 +1,14 @@
-# Prini Beauty Studio — v1.0.0 (29 December 2026)
+# Prini Beauty Studio — v1.1.0 (29 December 2026)
 
 A static, mobile-first, offline-capable virtual bridal makeup and hairstyle reference studio. **No backend, no cloud AI/API, no sign-in, no analytics, and no image upload.** This is an augmented-reality colour overlay, not a generative face transformation, a medically accurate analysis, or a promise of real product finish. Hair silhouettes/adornments are intentionally schematic, not generative or photoreal hair replacement.
 
 ## Start
 
 - Open the hosted HTTPS GitHub Pages URL. Pick a makeup style. Click **Try sample**, **Upload photo** (single front-facing portrait), or **Live camera** (browser permission required).
-- On upload, one local face-landmark inference produces 16 distinct previews on the **same photo**. The selected look is shown in a larger mirror; choose a different card, set intensity, depth and undertone, or add an approximate hairstyle overlay. The split slider compares before/after.
-- Select skin type yourself; the app does not infer or diagnose it. The selected makeup recipe has 15 practical steps: quantities, tool images, placement drawings, instructions, skin-tone/skin-type variants, time estimates, and optional video references. There are eight hair guides.
+- On upload, one local face-landmark inference produces 16 distinct previews on the **same photo**. The selected look is shown in a larger mirror; choose a different card, set overall and individual lip/blush/eye strength, depth and undertone, or add an approximate hairstyle overlay. Bindi is off by default and can be explicitly selected. The split slider compares before/after.
+- Select skin type yourself; the app does not infer or diagnose it. The six-page wizard shows one active view at a time, including browser history navigation; after review the selected makeup recipe has 15 individually navigable practical steps: quantities, tool images, placement drawings, instructions, skin-tone/skin-type variants, time estimates, and optional video references. There are eight hair guides.
 - Download creates a local preview file only after a deliberate click. **Clear** discards photo/frames from app memory. **Stop camera** stops tracks; the app also stops them on source switch, clear, page hiding or page close.
-- The local face tracker is roughly 26 MB uncompressed including browser WASM variants. Wait for the offline-ready indicator on the first online visit. After successful cache installation, use offline while your browser preserves the site's static cache. Safari/iOS and other browsers may evict website data. No claim of permanent availability.
+- The local face tracker is roughly 27 MB uncompressed including browser WASM variants. Wait for the offline-ready indicator on the first online visit. After successful cache installation, use offline while your browser preserves the site's static cache. Safari/iOS and other browsers may evict website data. No claim of permanent availability.
 - Camera requires HTTPS or `localhost`. Opening `index.html` via `file://` is not supported by MediaPipe modules/service workers. For offline use on a computer, extract all files and run a local server without any internet:
   
   ```bash
@@ -21,11 +21,12 @@ A static, mobile-first, offline-capable virtual bridal makeup and hairstyle refe
 
 - `index.html`, `style.css`: mobile-first accessible interface.
 - `catalog.js`: 16 styles and recipes, eight hairstyle guides.
-- `app.js`: consentful media lifecycle, one-face still-image path, VIDEO-mode frame tracking, source cleanup, before/after, local downloads and gallery. Front camera uses browser-native `getUserMedia` with audio disabled. Visible tab tracking runs at up to roughly 13 inference frames/sec with smoothing. Performance varies.
-- `renderer.js`: original soft pigment blending with landmark polygons, transparent masks, texture retention and lightweight hair silhouettes. Does not change face identity or erase skin texture; base texture/coverage/HD/airbrush are taught rather than simulated as realistic product effects.
+- `app.js`: consentful media lifecycle, one-face still-image path, VIDEO-mode frame tracking, source cleanup, before/after, local downloads and gallery. Front camera uses browser-native `getUserMedia` with audio disabled. Visible tab tracking runs at up to roughly 13 MediaPipe frames/sec with smoothing; slower CPU compatibility uses deliberate pauses. Performance varies.
+- `renderer.js`: original soft pigment blending with landmark polygons, broad tapered elliptical cheek gradients, subtle chroma balancing that retains source luminosity, lip gradient with mouth-hole mask, texture retention and lightweight hair silhouettes.
+- `cpu-tracker.js`: local face-api.js TinyFaceDetector and 68-point tiny landmark CPU fallback when WebGL is absent or MediaPipe initialization/inference fails. No identity model, demographic model or recognition template. A lower-detail manual five-point alignment is optional for still portraits. Does not change face identity or erase skin texture; base texture/coverage/HD/airbrush are taught rather than simulated as realistic product effects.
 - `vendor/`: unmodified MediaPipe Tasks Vision 0.10.32 ESM/runtime (SIMD and non-SIMD WASM), official Face Landmarker float16 v1 model asset; open-source license and provenance in THIRD_PARTY_NOTICES.txt.
 - `assets/`: original AI-generated, unrelated synthetic demo portraits, makeup look-family photos, generic tool illustrations and original schematic placement maps/hair illustrations. No user photographs or user-uploaded photo data.
-- `sw.js`: precaches only an explicit list of static asset URLs. This never caches a user image, a canvas, a Blob URL, a media stream, or a dynamic user request. No saved preferences, localStorage, IndexedDB, accounts, cookies or database in application code. Static browser Cache Storage is allowed and contains only application assets.
+- `sw.js`: precaches only an explicit list of static asset URLs. This never caches a user image, a canvas, a Blob URL, a media stream, or a dynamic user request. Photo and wizard selections remain in memory while moving through hash routes. Live camera tracks stop and frames are discarded when leaving the mirror. No saved preferences, localStorage, IndexedDB, accounts, cookies or database in application code. Static browser Cache Storage is allowed and contains only application assets.
 - CSP restricts scripts, connect, media and images to the origin plus local blob/data sources and WASM. No runtime CDN; no analytics. Browser/system services outside the app are not controlled. Optional YouTube references navigate externally **only if clicked**; they require internet and are not needed for the written guide.
 
 ## GitHub Pages deployment
@@ -41,3 +42,7 @@ Skin selections and displayed style swatches are suggestions; use actual foundat
 - AAD sunscreen: https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-apply-sunscreen
 
 Original application code: MIT (LICENSE). Vendored third-party software/model retain their own notices (THIRD_PARTY_NOTICES.txt).
+
+## v1.1 upgrade
+
+The app has versioned CSS/JS entry URLs and an atomic `prini-beauty-v1.1` cache with both local inference engines. Existing v1 users should refresh the hosted page online once, wait for **Offline ready**, then try a portrait again. Previous cached application assets are retired after the new worker activates. Images are never cached. The ordinary 478-point MediaPipe model is preferred when WebGL works; compatibility mode uses TensorFlow.js CPU with only 68 facial landmarks and is slower/coarser. Optional manually aligned portrait results are explicitly static approximations, not automatic tracking.
