@@ -41,3 +41,14 @@ Compatibility fix and futuristic multipage workflow:
 - Native physical camera permissions and device-specific performance still need real phone verification; the headless test environment lacks actual webcam capture. Both live inference engines were tested using controlled synthetic MediaStreams over the local app UI.
 
 Static source, no runtime CDN/API, no photo storage or upload. Versioned assets and prini-beauty-v1.1 offline cache allow v1 users to refresh while online.
+
+---
+
+## v1.2.0 verification — 29 December 2026
+
+- Build and syntax: every JavaScript source checked by Node syntax parser. Local product calculations independently verified: low/high purchase and consumption costs differ as expected; custom foundation ₹600/30 ml and 2 ml consumption = ₹40. These are computational test values, not product prices.
+- Catalogue generation: 16 actual local-render JPEGs for each of three original synthetic sample tones (48 images); original renderer, balanced preset and CPU tracker; no external network or user photo. Visually reviewed fair soft-glam, medium muhurtham and deep traditional red side-by-side. Skin texture and identity remain visible; no default red dot/bindi. Hair remains a schematic effect.
+- Initial browser sample test successfully detected and processed all three tone samples using CPU compatibility. Mobile 390×844 and desktop 1280×900 startup views rendered 16 local catalogue cards; reviewed the mobile initial screen.
+- Browser camera compatibility test selected Live camera and reached `Live tracking on this device · CPU compatibility` using a synthetic moving stream. Native hardware camera/iOS testing was not performed. The v1.2 motion, route continuity and snapshot cleanup test did not complete during the original concurrent headless run; no additional passes are claimed for these until verified.
+- Static service-worker allowlist contains 114 local requests (including 48 render thumbnails, 3 samples and both local models), no URLs for user photos or external resources. Existing v1.1 runtime successfully completed full browser offline image inference and moving-video tests (above); v1.2 cache/reload and cross-view tests are being rerun separately.
+- Important limitations: this is non-generative colour AR, with 68-point CPU compatibility or richer MediaPipe geometry. Neither exact salon appearance nor photoreal hair replacement is claimed. Actual performance and camera permission vary by browser/device.

@@ -13,9 +13,9 @@ The underlying detector, landmark and blendshape models are Apache 2.0 per Media
 https://github.com/google-ai-edge/mediapipe-samples/issues/407
 The project does not assert copyright or MIT licensing over this model bundle or its embedded weights. Model and SDK are used locally, unmodified. Apache attribution is included.
 
-All demo/inspiration portraits are original generated AI educational illustrations, not user photos, actual clients or product efficacy evidence. The application does not upload, store or share user images. No third-party logos or stock photographs are included.
+All three original sample portraits and older unused inspiration illustrations are original generated AI educational illustrations, not user photos, actual clients or product efficacy evidence. The application does not upload or persist user images. Deliberate share/download invokes the user-controlled local browser interface. No third-party logos or stock photographs are included.
 
-Compatibility mode (v1.1.0):
+Compatibility mode (v1.1.0–v1.2.0):
 face-api.js v0.22.2 by Vincent Mühler, MIT license; source:
 https://github.com/justadudewhohacks/face-api.js
 https://www.npmjs.com/package/face-api.js/v/0.22.2
@@ -28,3 +28,5 @@ face_landmark_68_tiny_model-shard1 b98e9f2f7da76f8a6dda9741a36ed485b224b889d552d
 face_landmark_68_tiny_model-weights_manifest.json 3c63b8984302c187b218d9ef5aa149ed8c2c7fa3fe54db078614692bc48d153c
 tiny_face_detector_model-shard1 b7503ce7df31039b1c43316a9b865cab6a70dd748cc602d3fa28b551503c3871
 tiny_face_detector_model-weights_manifest.json 14c60659a31b6b7b1320077171b8f8adcb24ef0e62dde62ce603bcb49a1b49b5
+
+The 48 v1.2 catalogue thumbnails were rendered from the three packaged synthetic portraits, using precisely the same CPU compatibility landmark model and balanced pigment renderer that run on-device.
