@@ -21,9 +21,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Verify and extract tested site archive
         run: |
-          echo "f334094b8a7e3666675fcaadb2e5ccf07af42a4b74b6dc73750269a75a40952d  Prini_Beauty_Studio_GitHub_Pages_v1_4.zip" | sha256sum -c -
+          echo "826469c4c43f56cdb6de48cc1c43cfba255cea65cdde62c20252280bd3ef28cb  Prini_Beauty_Studio_GitHub_Pages_v1_5.zip" | sha256sum -c -
           mkdir -p site
-          unzip -q Prini_Beauty_Studio_GitHub_Pages_v1_4.zip -d site
+          unzip -q Prini_Beauty_Studio_GitHub_Pages_v1_5.zip -d site
           test -f site/index.html
           test -f site/vendor/face_landmarker.task
           test -f site/cpu-tracker.js
